@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recommendations</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/">Movie Intelligence</a>
+      <span class="page-label">Personalized recommendations</span>
+    </header>
+
+    <section class="hero">
+      <div class="results-header">
+        <div>
+          <p class="eyebrow">Your results</p>
+          <h1>Recommendations for user {{ user_id }}</h1>
+          <p class="hero-copy">A ranked selection based on your profile and chosen movies.</p>
+        </div>
+        <a class="back-link" href="/">Change selections</a>
+      </div>
+
+      <ol class="recommendation-list">
+        {% for r in recs %}
+        <li class="recommendation-card">
+          <span class="recommendation-number">{{ loop.index }}</span>
+          <span>
+            <strong>{{ r.title }}</strong>
+            <small>{{ r.genres }}</small>
+          </span>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

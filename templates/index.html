@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movie Recommender</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/">Movie Intelligence</a>
+      <span class="page-label">Personalized recommendations</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">Recommendation engine</p>
+      <h1>Find your next favorite movie</h1>
+      <p class="hero-copy">Choose films you enjoy and receive a tailored list based on genre similarity and viewing patterns.</p>
+
+      <form class="preference-form" action="/recommend" method="POST">
+        <div class="user-field">
+          <label class="field-label" for="user_id">User profile</label>
+          <p class="field-help">Enter a user ID from 1 to 610.</p>
+          <input id="user_id" type="number" name="user_id" value="1" min="1" max="610" required>
+        </div>
+
+        <div>
+          <h2 class="section-title">Select movies you like</h2>
+          <p class="section-help">Choose one or more titles to shape your recommendations.</p>
+          <div class="movie-grid">
+            {% for m in movies %}
+            <label class="movie-card">
+              <input type="checkbox" name="liked_movies" value="{{ m.movieId }}">
+              <span>
+                <span class="movie-title">{{ m.title }}</span>
+                <span class="movie-genres">{{ m.genres }}</span>
+              </span>
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <p class="form-note">Your selections are used only to generate this recommendation set.</p>
+          <button class="primary-button" type="submit">Generate recommendations</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
